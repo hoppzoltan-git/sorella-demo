@@ -90,11 +90,13 @@
 
   /* Vissza a tetejére + haladásjelző gyűrű */
   var top = d.querySelector('.to-top');
+  var mbook = d.querySelector('.mobile-book');
   var ring = top ? top.querySelector('circle') : null;
   function onScrollTop() {
     if (!top) return;
     var y = w.scrollY, max = root.scrollHeight - w.innerHeight;
     top.classList.toggle('is-visible', y > 600);
+    if (mbook) mbook.classList.toggle('is-visible', y > 450 && y < max - 380);
     if (ring) ring.style.strokeDashoffset = String(100 - (max > 0 ? Math.min(1, y / max) * 100 : 0));
   }
   if (top) top.addEventListener('click', function () { smoothTo(0); });
